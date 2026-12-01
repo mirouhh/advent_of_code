@@ -17,4 +17,5 @@ class Inventory
   def count(container_id)
     @container_ids.count(container_id)
   end
+
 end

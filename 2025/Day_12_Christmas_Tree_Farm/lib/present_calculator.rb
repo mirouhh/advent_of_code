@@ -2,6 +2,8 @@
 
 class PresentCalculator
 
+  attr_reader :presents, :regions
+
   def initialize()
     @presents = []
     @regions = []
@@ -29,6 +31,7 @@ class PresentCalculator
         data << line
       end
     end
+    process(data) unless data.empty?
   end
 
   private
@@ -38,7 +41,7 @@ class PresentCalculator
   end
 
   def process_region(region_data)
-    @regions << region_data
+    @regions.concat(region_data)
   end
 
   def process_present(present_data)

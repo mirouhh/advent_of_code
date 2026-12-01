@@ -10,4 +10,10 @@ class InventoryTest < Minitest::Test
     assert inventory.empty?
   end
 
+  def test_can_add_container_id
+    inventory = Inventory.new
+    inventory.add(57)
+    refute inventory.empty?
+  end
+
 end

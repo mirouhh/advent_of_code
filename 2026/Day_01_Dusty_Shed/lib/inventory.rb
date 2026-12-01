@@ -25,25 +25,29 @@ class Inventory
   end
 
   def most_common(n)
-    @container_ids.tally.max_by(n) { |container_id, frequency| frequency }.map(&:first)
-  end
-
-  def import(file)
-    File.readlines(file).each do |line|
-      add(line.to_i)
-    end
-  end
-
-  def product_of_most_common(n)
-    most_common(n).inject(1, :*)
+    frequencies.max_by(n) { |_container_id, frequency| frequency }.map(&:first)
   end
 
   def least_common(n)
-    @container_ids.tally.min_by(n) { |container_id, frequency| frequency }.map(&:first)
+    frequencies.min_by(n) { |_container_id, frequency| frequency }.map(&:first)
+  end
+
+  def product_of_most_common(n)
+    product(most_common(n))
   end
 
   def product_of_least_common(n)
-    least_common(n).inject(1, :*)
+    product(least_common(n))
+  end
+
+  private
+
+  def frequencies
+    @container_ids.tally
+  end
+
+  def product(container_ids)
+    container_ids.inject(1, :*)
   end
 
 end

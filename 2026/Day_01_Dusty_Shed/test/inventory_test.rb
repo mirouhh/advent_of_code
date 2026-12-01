@@ -5,4 +5,9 @@ require_relative '../lib/inventory'
 
 class InventoryTest < Minitest::Test
 
+  def test_new_inventory_is_empty
+    inventory = Inventory.new
+    assert inventory.empty?
+  end
+
 end

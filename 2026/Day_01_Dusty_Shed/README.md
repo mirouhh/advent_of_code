@@ -47,3 +47,7 @@ Maybe there's a faster way to find what they're looking for: identify the **thre
 In this list, the three most common IDs are **76**, **57**, and **43**. Surely, these are the IDs for the gizmos, contraptions, and apparatuses! (Multiplying these IDs together gives **186276**.)
 
 Analyze your list of IDs. **What do you get if you multiply together the three IDs which appear most often?**
+
+My puzzle answer was `294403265`.
+
+<code style="color : gold">The first half of this puzzle is complete! It provides one gold star: *</code>

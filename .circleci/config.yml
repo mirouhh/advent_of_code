@@ -1,0 +1,23 @@
+version: 2.1
+
+jobs:
+  test:
+    resource_class: small
+    docker:
+      - image: cimg/ruby:4.0.10
+    steps:
+      - checkout
+      - run:
+          name: Run all tests
+          command: |
+            status=0
+            while IFS= read -r -d '' file; do
+              echo "== $file"
+              ruby "$file" || status=1
+            done < <(find . -name '*_test.rb' -not -path './.git/*' -print0 | sort -z)
+            exit $status
+
+workflows:
+  test:
+    jobs:
+      - test

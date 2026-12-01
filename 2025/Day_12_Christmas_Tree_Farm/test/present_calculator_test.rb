@@ -26,4 +26,11 @@ class PresentCalculatorTest < Minitest::Test
     refute present_calculator.empty?
   end
 
+  def test_import_adds_all_presents_and_regions
+    present_calculator = PresentCalculator.new
+    present_calculator.import("#{File.dirname(__FILE__)}/../sample_input.txt")
+    assert_equal 6, present_calculator.presents.size
+    assert_equal 3, present_calculator.regions.size
+  end
+
 end

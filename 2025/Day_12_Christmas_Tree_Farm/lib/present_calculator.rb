@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative 'present'
+
 class PresentCalculator
 
   attr_reader :presents, :regions
@@ -45,7 +47,9 @@ class PresentCalculator
   end
 
   def process_present(present_data)
-    @presents << present_data
+    index = present_data.first.delete_suffix(':').to_i
+    shape = present_data.drop(1).join("\n")
+    @presents << Present.new(index, shape)
   end
 
 end

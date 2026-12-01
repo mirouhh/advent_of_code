@@ -19,11 +19,7 @@ class Inventory
   end
 
   def most_common(n)
-    amount = {}
-    @container_ids.each do |container_id|
-      amount[container_id] = @container_ids.count(container_id) unless amount.keys.include? container_id
-    end
-    amount.max_by(n) { |container_id, frequency| frequency }.map { |pair| pair.first }
+    @container_ids.tally.max_by(n) { |container_id, frequency| frequency }.map(&:first)
   end
 
 end

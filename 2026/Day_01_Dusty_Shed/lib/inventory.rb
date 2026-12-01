@@ -14,6 +14,12 @@ class Inventory
     @container_ids << container_id
   end
 
+  def import(file)
+    File.readlines(file).each do |line|
+      add(line.to_i)
+    end
+  end
+
   def count(container_id)
     @container_ids.count(container_id)
   end

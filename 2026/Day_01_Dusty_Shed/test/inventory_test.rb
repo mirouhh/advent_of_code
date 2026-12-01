@@ -47,4 +47,9 @@ class InventoryTest < Minitest::Test
     assert_equal 6, @inventory.count(57)
   end
 
+  def test_knows_the_product_of_its_three_most_common_container_ids
+    @inventory.import("#{File.dirname(__FILE__)}/../sample_input.txt")
+    assert_equal 186276, @inventory.product_of_most_common(3)
+  end
+
 end

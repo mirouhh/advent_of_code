@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'present'
+require_relative 'region'
 
 class PresentCalculator
 
@@ -43,7 +44,11 @@ class PresentCalculator
   end
 
   def process_region(region_data)
-    @regions.concat(region_data)
+    region_data.each do |line|
+      size, quantities = line.split(': ')
+      width, length = size.split('x').map(&:to_i)
+      @regions << Region.new(width, length, quantities.split.map(&:to_i))
+    end
   end
 
   def process_present(present_data)

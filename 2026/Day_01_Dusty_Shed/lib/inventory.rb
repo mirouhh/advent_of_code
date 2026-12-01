@@ -38,4 +38,8 @@ class Inventory
     most_common(n).inject(1, :*)
   end
 
+  def least_common(n)
+    @container_ids.tally.min_by(n) { |container_id, frequency| frequency }.map(&:first)
+  end
+
 end

@@ -25,16 +25,9 @@ class PresentCalculator
   end
 
   def import(file)
-    data = []
-    File.readlines("#{file}", chomp: true).each do |line |
-      if line.empty?
-        process(data)
-        data.clear
-      else
-        data << line
-      end
+    File.read(file).split("\n\n").each do |block|
+      process(block.lines(chomp: true))
     end
-    process(data) unless data.empty?
   end
 
   private

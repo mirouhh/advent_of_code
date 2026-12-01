@@ -22,4 +22,11 @@ class InventoryTest < Minitest::Test
     assert_equal 3, inventory.count(57)
   end
 
+  def test_counts_each_container_id_separately
+    inventory = Inventory.new
+    2.times { inventory.add(43) }
+    inventory.add(57)
+    assert_equal 2, inventory.count(43)
+  end
+
 end

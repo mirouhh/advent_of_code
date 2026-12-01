@@ -38,11 +38,11 @@ class PresentCalculator
   end
 
   def process_region(region_data)
-    @regions << data
+    @regions << region_data
   end
 
   def process_present(present_data)
-    @presents << data
+    @presents << present_data
   end
 
 end

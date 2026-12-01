@@ -33,4 +33,12 @@ class PresentCalculatorTest < Minitest::Test
     assert_equal 3, present_calculator.regions.size
   end
 
+  def test_import_creates_presents_with_index_and_shape
+    present_calculator = PresentCalculator.new
+    present_calculator.import("#{File.dirname(__FILE__)}/../sample_input.txt")
+    present = present_calculator.presents.first
+    assert_equal 0, present.index
+    assert_equal "###\n##.\n##.", present.shape
+  end
+
 end

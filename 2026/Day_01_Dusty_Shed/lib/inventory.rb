@@ -1,7 +1,17 @@
 # frozen_string_literal: true
 
 class Inventory
-  def empty?
-    true
+
+  def initialize
+    @empty = true
   end
+
+  def empty?
+    @empty
+  end
+
+  def add(_container_id)
+    @empty = false
+  end
+
 end

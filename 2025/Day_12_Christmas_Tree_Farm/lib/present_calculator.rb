@@ -40,14 +40,14 @@ class PresentCalculator
     region_data.each do |line|
       size, quantities = line.split(': ')
       width, length = size.split('x').map(&:to_i)
-      @regions << Region.new(width, length, quantities.split.map(&:to_i))
+      add_region(Region.new(width, length, quantities.split.map(&:to_i)))
     end
   end
 
   def process_present(present_data)
     index = present_data.first.delete_suffix(':').to_i
     shape = present_data.drop(1).join("\n")
-    @presents << Present.new(index, shape)
+    add_present(Present.new(index, shape))
   end
 
 end

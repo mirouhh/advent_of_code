@@ -52,4 +52,9 @@ class InventoryTest < Minitest::Test
     assert_equal 186276, @inventory.product_of_most_common(3)
   end
 
+  def test_knows_its_three_least_common_container_ids
+    @inventory.import("#{File.dirname(__FILE__)}/../sample_input.txt")
+    assert_equal [55, 45, 78], @inventory.least_common(3)
+  end
+
 end

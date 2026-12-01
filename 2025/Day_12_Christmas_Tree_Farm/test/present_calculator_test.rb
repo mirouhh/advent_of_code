@@ -27,27 +27,30 @@ class PresentCalculatorTest < Minitest::Test
   end
 
   def test_import_adds_all_presents_and_regions
-    present_calculator = PresentCalculator.new
-    present_calculator.import("#{File.dirname(__FILE__)}/../sample_input.txt")
+    present_calculator = sample_calculator
     assert_equal 6, present_calculator.presents.size
     assert_equal 3, present_calculator.regions.size
   end
 
   def test_import_creates_presents_with_index_and_shape
-    present_calculator = PresentCalculator.new
-    present_calculator.import("#{File.dirname(__FILE__)}/../sample_input.txt")
-    present = present_calculator.presents.first
+    present = sample_calculator.presents.first
     assert_equal 0, present.index
     assert_equal "###\n##.\n##.", present.shape
   end
 
   def test_import_creates_regions_with_size_and_quantities
-    present_calculator = PresentCalculator.new
-    present_calculator.import("#{File.dirname(__FILE__)}/../sample_input.txt")
-    region = present_calculator.regions[1]
+    region = sample_calculator.regions[1]
     assert_equal 12, region.width
     assert_equal 5, region.length
     assert_equal [1, 0, 1, 0, 2, 2], region.quantities
+  end
+
+  private
+
+  def sample_calculator
+    present_calculator = PresentCalculator.new
+    present_calculator.import("#{File.dirname(__FILE__)}/../sample_input.txt")
+    present_calculator
   end
 
 end

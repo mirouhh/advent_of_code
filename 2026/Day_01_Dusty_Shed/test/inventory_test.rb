@@ -42,4 +42,9 @@ class InventoryTest < Minitest::Test
     assert_equal [57, 43, 76], @inventory.most_common(3)
   end
 
+  def test_can_import_container_ids_from_file
+    @inventory.import("#{File.dirname(__FILE__)}/../sample_input.txt")
+    assert_equal 6, @inventory.count(57)
+  end
+
 end

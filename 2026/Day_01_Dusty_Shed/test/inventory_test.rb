@@ -16,4 +16,10 @@ class InventoryTest < Minitest::Test
     refute inventory.empty?
   end
 
+  def test_knows_how_often_a_container_id_occurs
+    inventory = Inventory.new
+    3.times { inventory.add(57) }
+    assert_equal 3, inventory.count(57)
+  end
+
 end

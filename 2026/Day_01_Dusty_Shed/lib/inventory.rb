@@ -28,4 +28,14 @@ class Inventory
     @container_ids.tally.max_by(n) { |container_id, frequency| frequency }.map(&:first)
   end
 
+  def import(file)
+    File.readlines(file).each do |line|
+      add(line.to_i)
+    end
+  end
+
+  def product_of_most_common(n)
+    most_common(n).inject(1, :*)
+  end
+
 end

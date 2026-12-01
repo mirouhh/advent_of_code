@@ -3,18 +3,18 @@
 class Inventory
 
   def initialize
-    @empty = true
+    @container_ids = []
   end
 
   def empty?
-    @empty
+    @container_ids.empty?
   end
 
-  def add(_container_id)
-    @empty = false
+  def add(container_id)
+    @container_ids << container_id
   end
 
-  def count(_container_id)
-    3
+  def count(container_id)
+    @container_ids.count(container_id)
   end
 end

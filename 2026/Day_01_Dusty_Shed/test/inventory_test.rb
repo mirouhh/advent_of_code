@@ -35,4 +35,11 @@ class InventoryTest < Minitest::Test
     assert_equal [43], @inventory.most_common(1)
   end
 
+  def test_knows_its_three_most_common_container_ids
+    [57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76].each do |container_id|
+      @inventory.add(container_id)
+    end
+    assert_equal [57, 43, 76], @inventory.most_common(3)
+  end
+
 end

@@ -1,5 +1,7 @@
 # Advent of Code
 
+[![CircleCI](https://dl.circleci.com/status-badge/img/gh/mirouhh/advent_of_code/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/mirouhh/advent_of_code/tree/main)
+
 This repository contains my approaches to solve the puzzles of the [Advent of Code](https://adventofcode.com/), written in Ruby and developed test-first.
 
 ## Contents

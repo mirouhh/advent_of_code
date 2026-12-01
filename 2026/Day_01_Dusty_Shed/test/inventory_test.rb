@@ -29,4 +29,10 @@ class InventoryTest < Minitest::Test
     assert_equal 2, @inventory.count(43)
   end
 
+  def test_knows_its_most_common_container_id
+    2.times { @inventory.add(43) }
+    @inventory.add(57)
+    assert_equal [43], @inventory.most_common(1)
+  end
+
 end

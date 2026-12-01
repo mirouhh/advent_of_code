@@ -14,8 +14,8 @@ class PresentCalculatorTest < Minitest::Test
   def test_can_add_presents
     present_calculator = PresentCalculator.new
     assert present_calculator.empty?
-    present_calculator.add_present(Present.new('.#.'))
-    present_calculator.add_present(Present.new('#.#'))
+    present_calculator.add_present(Present.new(0, '.#.'))
+    present_calculator.add_present(Present.new(1, '#.#'))
     refute present_calculator.empty?
   end
 

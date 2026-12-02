@@ -10,4 +10,10 @@ class RobotTest < Minitest::Test
     assert_equal 0, robot.distance
   end
 
+  def test_travels_to_the_next_waypoint_of_the_given_color
+    robot = Robot.new
+    robot.go('o')
+    assert_equal 1, robot.distance
+  end
+
 end

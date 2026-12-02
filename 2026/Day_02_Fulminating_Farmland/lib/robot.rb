@@ -8,10 +8,13 @@ class Robot
 
   def initialize
     @distance = 0
+    @current_position = 0
   end
 
   def go(waypoint)
-    @distance = (WAYPOINTS.index(waypoint) - 1) % WAYPOINTS.length + 1
+    target_position = WAYPOINTS.index(waypoint)
+    @distance += (target_position - @current_position - 1) % WAYPOINTS.length + 1
+    @current_position = target_position
   end
 
 end

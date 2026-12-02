@@ -2,9 +2,9 @@
 
 class Robot
 
-  attr_reader :distance
-
   WAYPOINTS = 'roygbv'
+
+  attr_reader :distance
 
   def initialize
     @distance = 0

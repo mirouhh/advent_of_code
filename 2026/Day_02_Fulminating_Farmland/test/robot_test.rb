@@ -22,7 +22,7 @@ class RobotTest < Minitest::Test
     assert_equal 4, robot.distance
   end
 
-  def test_travels_a_full_round_to_the_next_waypoint_of_its_own_color
+  def test_passes_all_other_colors_to_reach_the_next_waypoint_of_its_own_color
     robot = Robot.new
     robot.go('r')
     assert_equal 6, robot.distance

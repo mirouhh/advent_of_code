@@ -39,4 +39,9 @@ class RobotTest < Minitest::Test
     assert_equal 16, @robot.distance
   end
 
+  def test_can_import_a_program_from_file
+    @robot.import("#{File.dirname(__FILE__)}/../sample_input.txt")
+    assert_equal 53, @robot.distance
+  end
+
 end

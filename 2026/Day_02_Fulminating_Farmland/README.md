@@ -42,4 +42,4 @@ A robot with program `roygbv` would travel a total distance of `11`.
 A robot with program `vbgyor` would travel a total distance of `30`.
 A robot with program `vvvvvv` would travel a total distance of `35`.
 
-However, the robot's actual program is much longer. *+Starting at a red waypoint, what distance would the program cause the robot to travel?**
+However, the robot's actual program is much longer. **Starting at a red waypoint, what distance would the program cause the robot to travel?**

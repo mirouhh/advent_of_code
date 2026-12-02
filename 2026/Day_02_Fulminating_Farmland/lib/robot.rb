@@ -13,8 +13,14 @@ class Robot
 
   def go(waypoint)
     target_position = WAYPOINTS.index(waypoint)
-    @distance += (target_position - @current_position - 1) % WAYPOINTS.length + 1
+    @distance += distance_to(target_position)
     @current_position = target_position
+  end
+
+  private
+
+  def distance_to(target_position)
+    (target_position - @current_position - 1) % WAYPOINTS.length + 1
   end
 
 end

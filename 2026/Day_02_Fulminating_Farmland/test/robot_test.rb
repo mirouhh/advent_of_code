@@ -28,4 +28,11 @@ class RobotTest < Minitest::Test
     assert_equal 6, robot.distance
   end
 
+  def test_continues_from_the_waypoint_it_has_reached
+    robot = Robot.new
+    robot.go('b')
+    robot.go('o')
+    assert_equal 7, robot.distance
+  end
+
 end

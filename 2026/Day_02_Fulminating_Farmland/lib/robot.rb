@@ -8,8 +8,8 @@ class Robot
     @distance = 0
   end
 
-  def go(_target)
-    @distance = 1
+  def go(waypoint)
+    @distance = 'roygbv'.index(waypoint)
   end
 
 end

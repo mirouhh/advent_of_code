@@ -23,6 +23,10 @@ class Robot
     end
   end
 
+  def import(file)
+    follow(File.read(file).chomp)
+  end
+
   private
 
   def distance_to(target_position)

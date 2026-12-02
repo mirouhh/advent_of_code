@@ -17,6 +17,12 @@ class Robot
     @current_position = target_position
   end
 
+  def follow(program)
+    program.each_char do |waypoint|
+      go(waypoint)
+    end
+  end
+
   private
 
   def distance_to(target_position)

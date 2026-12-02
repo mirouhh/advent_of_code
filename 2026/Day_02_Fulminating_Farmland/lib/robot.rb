@@ -4,12 +4,14 @@ class Robot
 
   attr_reader :distance
 
+  WAYPOINTS = 'roygbv'
+
   def initialize
     @distance = 0
   end
 
   def go(waypoint)
-    @distance = 'roygbv'.index(waypoint)
+    @distance = WAYPOINTS.index(waypoint)
   end
 
 end

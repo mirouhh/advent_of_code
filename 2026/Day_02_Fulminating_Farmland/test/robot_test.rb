@@ -34,4 +34,9 @@ class RobotTest < Minitest::Test
     assert_equal 7, @robot.distance
   end
 
+  def test_follows_a_program_of_several_instructions
+    @robot.follow('obbvb')
+    assert_equal 16, @robot.distance
+  end
+
 end

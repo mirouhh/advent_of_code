@@ -11,7 +11,7 @@ class Robot
   end
 
   def go(waypoint)
-    @distance = WAYPOINTS.index(waypoint)
+    @distance = (WAYPOINTS.index(waypoint) - 1) % WAYPOINTS.length + 1
   end
 
 end

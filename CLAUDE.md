@@ -33,5 +33,4 @@ Es gelten die globalen Regeln (Conventional Commits mit Scope, Body mit dem *War
 - Danach folgt das Testgerüst: `test(…): add environment to test …` und `feat(…): add environment to implement …`.
 - **Rätsel gelöst:** `docs(…): add puzzle answer` mit der akzeptierten Antwort in der README.
 - **Vor jeder Änderung** an einer Datei `git status` prüfen: Ist der vorige Schritt committet? Sonst nachfragen, statt Änderungen zu vermischen.
-- `Co-Authored-By: Claude` nur, wenn Claude am Inhalt des Commits mitgeschrieben hat.
 - Commits vor Dezember 2026 nutzen noch das alte Format `[<Rätsel> : Part <NN>] <typ>: …`. Sie werden nicht umgeschrieben.
